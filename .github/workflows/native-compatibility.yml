@@ -1,0 +1,20 @@
+name: Native Compatibility
+on:
+  push:
+    branches:
+      - codex/native-qualification-20260917-claude
+      - codex/native-qualification-20260917-codex
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Verify disposable edit
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          assert Path("compatibility.txt").read_bytes() == b"status = ready\n"
+          PYTHON
